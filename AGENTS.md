@@ -1,8 +1,6 @@
 # AGENTS.md
 
-This file provides guidance to AI coding agents (Claude Code, etc.) when working with code in this repository. CLAUDE.md is a symlink to this file.
-
-This repository (AGPL-3.0) is the lightweight discovery and quickstart page for [Ultralytics YOLO26](https://docs.ultralytics.com/models/yolo26). It contains documentation only — README, translated README, license, and citation metadata — with no model source code. The canonical implementation, package releases, model downloads, issues, and pull requests are maintained in [ultralytics/ultralytics](https://github.com/ultralytics/ultralytics).
+Docs-only discovery page for [Ultralytics YOLO26](https://docs.ultralytics.com/models/yolo26); code, releases, weights, and issue triage live in [ultralytics/ultralytics](https://github.com/ultralytics/ultralytics).
 
 ## Core Principles (CRITICAL)
 
@@ -28,8 +26,16 @@ After opening a PR:
 4. Never fight other commits: Ultralytics Actions pushes auto-format and header commits, and multiple users may work on the same PR. `git pull --rebase` before pushing; never reset or revert commits you did not author.
 5. After the PR merges, clean up: remove local worktrees and branches for it, then `git checkout main && git pull`.
 
+## Commands
+
+No code, tests, build, or release exist here. On PRs, `format.yml` (Ultralytics Actions) runs Prettier, codespell, and lychee and pushes fix commits; reproduce the Markdown/YAML formatting locally with:
+
+```bash
+npx prettier --write --print-width 120 "**/*.{md,yml,yaml}"
+```
+
 ## Conventions
 
-- `README.md` and `README.zh-CN.md` are the product here. Any factual edit to one must be mirrored in the other.
+- `README.md` and `README.zh-CN.md` mirror each other: apply every factual edit (commands, model names, weights, links, tables) to both.
 - Tasks and modes are listed in one canonical order everywhere: `detect, segment, semantic, depth, classify, pose, obb` and `train, val, predict, export, track, benchmark`. YOLO26 supports all seven tasks.
-- Model, task, and documentation links point at the canonical sources: [docs.ultralytics.com](https://docs.ultralytics.com), [platform.ultralytics.com](https://platform.ultralytics.com), and [ultralytics/ultralytics](https://github.com/ultralytics/ultralytics). Do not add code, packaging, or issue-tracking here.
+- Model names, weights, tasks, Python version, and commands must match `ultralytics/ultralytics` `main` and [docs.ultralytics.com](https://docs.ultralytics.com); link to those canonical sources and [platform.ultralytics.com](https://platform.ultralytics.com). Do not add code, packaging, or issue tracking here.
